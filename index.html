@@ -121,7 +121,16 @@
     }(window,document,"script",
       "https://bzrcdn.openai.com/sdk/oaiq.min.js");
     oaiq("init",{pixelId:"9rXWZMZkYSoCevJXGgPR2w",debug:true});
-    oaiq("measure","page_viewed");
+    oaiq("measure","page_viewed",{
+      type:"contents",
+      contents:[
+        {
+          id:"diagnostico-nexora",
+          name:"Diagnostico Nexora",
+          content_type:"page"
+        }
+      ]
+    });
     </script>
     <!-- End OpenAI / ChatGPT Measurement Pixel -->
 </head>
