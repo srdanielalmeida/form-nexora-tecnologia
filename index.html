@@ -109,6 +109,20 @@
     src="https://www.facebook.com/tr?id=1518701493022426&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
+    <!-- OpenAI / ChatGPT Measurement Pixel -->
+    <script>
+    !function(w,d,s,u){
+      if(w.oaiq)return;
+      var q=function(){q.q.push(arguments)};
+      q.q=[];w.oaiq=q;
+      var j=d.createElement(s);j.async=1;j.src=u;
+      var f=d.getElementsByTagName(s)[0];
+      f.parentNode.insertBefore(j,f);
+    }(window,document,"script",
+      "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    oaiq("init",{pixelId:"9rXWZMZkYSoCevJXGgPR2w",debug:true});
+    </script>
+    <!-- End OpenAI / ChatGPT Measurement Pixel -->
 </head>
 
 <body class="min-h-screen flex items-center justify-center p-4 relative z-0">
@@ -698,6 +712,10 @@
                 content_name: 'Diagnostico Nexora',
                 flow_type: flowType
             });
+            // Click On Whatsapp (OpenAI / ChatGPT Pixel)
+            if (typeof oaiq !== 'undefined') {
+                oaiq("measure", "custom", { type: "custom" }, { custom_event_name: "click-on-whatsapp" });
+            }
             sendWebhookPayload('WhatsAppClick', { flow_type: flowType });
         }
 
